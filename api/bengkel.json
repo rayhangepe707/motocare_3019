@@ -1,0 +1,138 @@
+[
+  {
+    "id": "1",
+    "nama": "Bengkel Motor Andalas Jaya",
+    "kategori": "Servis Umum",
+    "alamat": "Jl. Dr. Moh. Hatta No. 45, Pasar Ambacang, Padang",
+    "jam_buka": "08:00 - 17:30 WIB",
+    "rating": 4.8,
+    "estimasi_harga": "Rp 35.000 - Rp 150.000",
+    "image_url": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80",
+    "layanan": [
+      "Ganti Oli Mesin",
+      "Servis Ringan & Tune Up",
+      "Pembersihan Karburator / Injeksi",
+      "Ganti Kampas Rem"
+    ],
+    "deskripsi": "Bengkel motor terpercaya dekat kawasan Universitas Andalas dengan mekanik berpengalaman dan suku cadang original."
+  },
+  {
+    "id": "2",
+    "nama": "AHASS Padang Motorindo",
+    "kategori": "Bengkel Resmi",
+    "alamat": "Jl. Khatib Sulaiman No. 88, Padang Utara, Padang",
+    "jam_buka": "08:00 - 17:00 WIB",
+    "rating": 4.9,
+    "estimasi_harga": "Rp 50.000 - Rp 250.000",
+    "image_url": "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80",
+    "layanan": [
+      "Servis Berkala KPB",
+      "Diagnosa Sistem Injeksi PGM-FI",
+      "Penggantian Sparepart Resmi Honda",
+      "Klaim Garansi Resmi"
+    ],
+    "deskripsi": "Bengkel resmi Honda di pusat kota Padang dengan fasilitas ruang tunggu ber-AC, Wi-Fi gratis, dan peralatan standar pabrik."
+  },
+  {
+    "id": "3",
+    "nama": "Minang Matic & CVT Specialist",
+    "kategori": "Spesialis Matic",
+    "alamat": "Jl. Prof. Dr. Hamka No. 112, Air Tawar Barat, Padang",
+    "jam_buka": "09:00 - 18:00 WIB",
+    "rating": 4.7,
+    "estimasi_harga": "Rp 40.000 - Rp 200.000",
+    "image_url": "https://images.unsplash.com/photo-1609630875171-b1321377aa65?auto=format&fit=crop&w=800&q=80",
+    "layanan": [
+      "Servis & Pembersihan CVT",
+      "Ganti V-Belt & Roller",
+      "Setting Kirian Matic",
+      "Ganti Oli Gardan"
+    ],
+    "deskripsi": "Spesialis perawatan motor matic di Padang. Mengatasi tarikan berat, bunyi gredek pada CVT, dan perawatan harian."
+  },
+  {
+    "id": "4",
+    "nama": "Yamaha Sentral Service Padang",
+    "kategori": "Bengkel Resmi",
+    "alamat": "Jl. Pemuda No. 27, Olo, Padang Barat, Padang",
+    "jam_buka": "08:00 - 17:00 WIB",
+    "rating": 4.8,
+    "estimasi_harga": "Rp 55.000 - Rp 275.000",
+    "image_url": "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=80",
+    "layanan": [
+      "Servis Rutin Yamaha",
+      "Pengecekan FI Diagnostic",
+      "Ganti Oli Yamalube",
+      "Servis Rem & Suspensi"
+    ],
+    "deskripsi": "Layanan resmi Yamaha dengan teknisi bersertifikat dan jaminan keaslian suku cadang untuk semua tipe motor Yamaha."
+  },
+  {
+    "id": "5",
+    "nama": "Khatib Ban & Velg Motor",
+    "kategori": "Ban & Kaki-kaki",
+    "alamat": "Jl. Ir. H. Juanda No. 19, Flamboyan Baru, Padang",
+    "jam_buka": "08:30 - 20:00 WIB",
+    "rating": 4.6,
+    "estimasi_harga": "Rp 25.000 - Rp 450.000",
+    "image_url": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80",
+    "layanan": [
+      "Ganti Ban Tubeless",
+      "Tambal Ban Tip Top",
+      "Isi Nitrogen",
+      "Press Velg & Balancing"
+    ],
+    "deskripsi": "Pusat ban motor terlengkap di Padang dengan mesin pembuka ban hidrolik agar velg tidak tergores."
+  },
+  {
+    "id": "6",
+    "nama": "Padang Sport & Custom Garage",
+    "kategori": "Motor Sport",
+    "alamat": "Jl. Bypass KM 8, Lubuk Begalung, Padang",
+    "jam_buka": "10:00 - 19:00 WIB",
+    "rating": 4.7,
+    "estimasi_harga": "Rp 75.000 - Rp 500.000",
+    "image_url": "https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=800&q=80",
+    "layanan": [
+      "Tune Up Motor 150cc - 250cc",
+      "Ganti Rantai & Gir Set",
+      "Kuras Radiator",
+      "Setting Suspensi"
+    ],
+    "deskripsi": "Bengkel khusus motor sport dan kopling manual di jalur Bypass Padang, melayani perawatan performa tinggi dan harian."
+  },
+  {
+    "id": "7",
+    "nama": "ElectroMoto Kelistrikan Padang",
+    "kategori": "Kelistrikan",
+    "alamat": "Jl. S. Parman No. 134, Ulak Karang, Padang",
+    "jam_buka": "09:00 - 17:30 WIB",
+    "rating": 4.5,
+    "estimasi_harga": "Rp 30.000 - Rp 180.000",
+    "image_url": "https://images.unsplash.com/photo-1580310614729-ccd69652491d?auto=format&fit=crop&w=800&q=80",
+    "layanan": [
+      "Cek & Ganti Aki Motor",
+      "Perbaikan Kabel Body & Konsleting",
+      "Pemasangan Lampu LED & Klakson",
+      "Servis Dinamo Starter"
+    ],
+    "deskripsi": "Solusi cepat untuk masalah kelistrikan motor, aki soak, pengisian spul/kiprok, serta pemasangan aksesori kelistrikan."
+  },
+  {
+    "id": "8",
+    "nama": "Bengkel Rakyat Ulak Karang",
+    "kategori": "Servis Umum",
+    "alamat": "Jl. Belanti Raya No. 7, Ulak Karang Selatan, Padang",
+    "jam_buka": "07:30 - 17:00 WIB",
+    "rating": 4.6,
+    "estimasi_harga": "Rp 20.000 - Rp 120.000",
+    "image_url": "https://images.unsplash.com/photo-1508357941501-0924cf312bbd?auto=format&fit=crop&w=800&q=80",
+    "layanan": [
+      "Ganti Oli Cepat",
+      "Setel Rantai & Rem",
+      "Ganti Busi & Filter Udara",
+      "Tambal Ban Darurat"
+    ],
+    "deskripsi": "Bengkel harian ramah mahasiswa dengan harga terjangkau, pengerjaan cepat, dan lokasi strategis di Ulak Karang."
+  }
+]
