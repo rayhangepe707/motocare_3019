@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'pages/login_page.dart';
+import 'providers/bengkel_provider.dart';
 
 void main() {
-  runApp(const MotoCareApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => BengkelProvider()),
+      ],
+      child: const MotoCareApp(),
+    ),
+  );
 }
 
 class MotoCareApp extends StatelessWidget {
