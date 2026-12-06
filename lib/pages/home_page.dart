@@ -21,7 +21,9 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
-        context.read<BengkelProvider>().fetchBengkel();
+        final provider = context.read<BengkelProvider>();
+        provider.loadFavorit();
+        provider.fetchBengkel();
       }
     });
   }
@@ -173,9 +175,11 @@ class _HomePageState extends State<HomePage> {
       );
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-      itemCount: items.length,
+    return RefreshIndicator(
+      onRefresh: () => context.read<BengkelProvider>().fetchBengkel(),
+      child: ListView.builder(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+        itemCount: items.length,
       itemBuilder: (context, index) {
         final bengkel = items[index];
         return Card(
@@ -263,6 +267,7 @@ class _HomePageState extends State<HomePage> {
           ),
         );
       },
+      ),
     );
   }
 }

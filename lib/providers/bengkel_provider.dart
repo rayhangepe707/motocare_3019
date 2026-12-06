@@ -2,12 +2,19 @@ import 'package:flutter/foundation.dart';
 
 import '../models/bengkel_model.dart';
 import '../services/api_service.dart';
+import '../services/database_helper.dart';
 
 class BengkelProvider extends ChangeNotifier {
   final BengkelApiService _apiService;
+  final DatabaseHelper? _dbHelper;
 
-  BengkelProvider({BengkelApiService? apiService})
-      : _apiService = apiService ?? BengkelApiService();
+  BengkelProvider({
+    BengkelApiService? apiService,
+    DatabaseHelper? databaseHelper,
+    bool enableLocalDb = true,
+  })  : _apiService = apiService ?? BengkelApiService(),
+        _dbHelper =
+            enableLocalDb ? (databaseHelper ?? DatabaseHelper.instance) : null;
 
   bool _isLoading = false;
   String? _errorMessage;
@@ -67,22 +74,34 @@ class BengkelProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> loadFavorit() async {
+    if (_dbHelper == null) return;
+    final items = await _dbHelper.getAllFavorit();
+    _favoritList
+      ..clear()
+      ..addAll(items);
+    notifyListeners();
+  }
+
   bool isFavorit(String id) {
     return _favoritList.any((b) => b.id == id);
   }
 
-  void toggleFavorit(Bengkel bengkel) {
+  Future<void> toggleFavorit(Bengkel bengkel) async {
     final index = _favoritList.indexWhere((b) => b.id == bengkel.id);
     if (index >= 0) {
       _favoritList.removeAt(index);
+      await _dbHelper?.deleteFavorit(bengkel.id);
     } else {
       _favoritList.add(bengkel);
+      await _dbHelper?.insertFavorit(bengkel);
     }
     notifyListeners();
   }
 
-  void removeFavorit(String id) {
+  Future<void> removeFavorit(String id) async {
     _favoritList.removeWhere((b) => b.id == id);
+    await _dbHelper?.deleteFavorit(id);
     notifyListeners();
   }
 }

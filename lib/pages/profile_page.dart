@@ -44,18 +44,40 @@ class ProfilePage extends StatelessWidget {
             )
           else
             ...favoritList.map(
-              (bengkel) => Card(
-                child: ListTile(
-                  title: Text(bengkel.nama),
-                  subtitle: Text(bengkel.kategori),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => DetailPage(bengkel: bengkel),
-                      ),
-                    );
-                  },
+              (bengkel) => Dismissible(
+                key: ValueKey('fav-${bengkel.id}'),
+                direction: DismissDirection.endToStart,
+                background: Container(
+                  alignment: Alignment.centerRight,
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  margin: const EdgeInsets.symmetric(vertical: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.redAccent,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: const Icon(Icons.delete, color: Colors.white),
+                ),
+                onDismissed: (_) {
+                  context.read<BengkelProvider>().removeFavorit(bengkel.id);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('${bengkel.nama} dihapus dari favorit'),
+                    ),
+                  );
+                },
+                child: Card(
+                  child: ListTile(
+                    title: Text(bengkel.nama),
+                    subtitle: Text(bengkel.kategori),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => DetailPage(bengkel: bengkel),
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ),
             ),
