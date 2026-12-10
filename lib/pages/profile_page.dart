@@ -10,7 +10,8 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final favoritList = context.watch<BengkelProvider>().favoritList;
+    final provider = context.watch<BengkelProvider>();
+    final favoritList = provider.favoritList;
 
     return Scaffold(
       appBar: AppBar(
@@ -23,6 +24,16 @@ class ProfilePage extends StatelessWidget {
             leading: CircleAvatar(child: Icon(Icons.person)),
             title: Text('Pengguna MotoCare 3019'),
             subtitle: Text('Padang, Sumatera Barat'),
+          ),
+          const Divider(),
+          SwitchListTile(
+            secondary: const Icon(Icons.dark_mode_outlined),
+            title: const Text('Mode Gelap'),
+            subtitle: const Text('Simpan preferensi tampilan aplikasi'),
+            value: provider.isDarkMode,
+            onChanged: (value) {
+              context.read<BengkelProvider>().toggleDarkMode(value);
+            },
           ),
           const Divider(),
           ListTile(

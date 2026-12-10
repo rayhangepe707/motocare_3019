@@ -8,7 +8,9 @@ void main() {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => BengkelProvider()),
+        ChangeNotifierProvider(
+          create: (_) => BengkelProvider()..loadThemePreference(),
+        ),
       ],
       child: const MotoCareApp(),
     ),
@@ -62,10 +64,11 @@ class MotoCareApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = context.watch<BengkelProvider>().isDarkMode;
     return MaterialApp(
       title: 'MotoCare 3019',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(isDark: false),
+      theme: buildTheme(isDark: isDarkMode),
       home: const LoginPage(),
     );
   }

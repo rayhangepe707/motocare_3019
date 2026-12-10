@@ -3,18 +3,22 @@ import 'package:flutter/foundation.dart';
 import '../models/bengkel_model.dart';
 import '../services/api_service.dart';
 import '../services/database_helper.dart';
+import '../services/preferences_service.dart';
 
 class BengkelProvider extends ChangeNotifier {
   final BengkelApiService _apiService;
   final DatabaseHelper? _dbHelper;
+  final PreferencesService _prefsService;
 
   BengkelProvider({
     BengkelApiService? apiService,
     DatabaseHelper? databaseHelper,
+    PreferencesService? preferencesService,
     bool enableLocalDb = true,
   })  : _apiService = apiService ?? BengkelApiService(),
         _dbHelper =
-            enableLocalDb ? (databaseHelper ?? DatabaseHelper.instance) : null;
+            enableLocalDb ? (databaseHelper ?? DatabaseHelper.instance) : null,
+        _prefsService = preferencesService ?? PreferencesService();
 
   bool _isLoading = false;
   String? _errorMessage;
@@ -22,6 +26,7 @@ class BengkelProvider extends ChangeNotifier {
   String _searchQuery = '';
   String _selectedKategori = 'Semua';
   final List<Bengkel> _favoritList = [];
+  bool _isDarkMode = false;
 
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
@@ -29,6 +34,7 @@ class BengkelProvider extends ChangeNotifier {
   String get searchQuery => _searchQuery;
   String get selectedKategori => _selectedKategori;
   List<Bengkel> get favoritList => List.unmodifiable(_favoritList);
+  bool get isDarkMode => _isDarkMode;
 
   List<String> get kategoriList {
     final kategoriSet = _bengkelList.map((b) => b.kategori).toSet().toList();
@@ -72,6 +78,17 @@ class BengkelProvider extends ChangeNotifier {
   void setKategori(String kategori) {
     _selectedKategori = kategori;
     notifyListeners();
+  }
+
+  Future<void> loadThemePreference() async {
+    _isDarkMode = await _prefsService.getDarkMode();
+    notifyListeners();
+  }
+
+  Future<void> toggleDarkMode(bool value) async {
+    _isDarkMode = value;
+    notifyListeners();
+    await _prefsService.setDarkMode(value);
   }
 
   Future<void> loadFavorit() async {
