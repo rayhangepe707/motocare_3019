@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/bengkel_provider.dart';
+import '../services/auth_service.dart';
 import 'detail_page.dart';
-import 'login_page.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -12,6 +12,7 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<BengkelProvider>();
     final favoritList = provider.favoritList;
+    final userEmail = AuthService().currentUser?.email ?? 'Pengguna MotoCare';
 
     return Scaffold(
       appBar: AppBar(
@@ -20,10 +21,10 @@ class ProfilePage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const ListTile(
-            leading: CircleAvatar(child: Icon(Icons.person)),
-            title: Text('Pengguna MotoCare 3019'),
-            subtitle: Text('Padang, Sumatera Barat'),
+          ListTile(
+            leading: const CircleAvatar(child: Icon(Icons.person)),
+            title: Text(userEmail),
+            subtitle: const Text('Padang, Sumatera Barat'),
           ),
           const Divider(),
           SwitchListTile(
@@ -94,11 +95,11 @@ class ProfilePage extends StatelessWidget {
             ),
           const SizedBox(height: 24),
           ElevatedButton.icon(
-            onPressed: () {
-              Navigator.of(context).pushAndRemoveUntil(
-                MaterialPageRoute(builder: (_) => const LoginPage()),
-                (route) => false,
-              );
+            onPressed: () async {
+              await AuthService().signOut();
+              if (context.mounted) {
+                Navigator.of(context).popUntil((route) => route.isFirst);
+              }
             },
             icon: const Icon(Icons.logout),
             label: const Text('Keluar'),

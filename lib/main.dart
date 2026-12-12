@@ -1,10 +1,16 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'pages/home_page.dart';
 import 'pages/login_page.dart';
 import 'providers/bengkel_provider.dart';
+import 'services/auth_service.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   runApp(
     MultiProvider(
       providers: [
@@ -69,7 +75,20 @@ class MotoCareApp extends StatelessWidget {
       title: 'MotoCare 3019',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(isDark: isDarkMode),
-      home: const LoginPage(),
+      home: StreamBuilder<User?>(
+        stream: AuthService().authStateChanges(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+          if (snapshot.hasData) {
+            return const HomePage();
+          }
+          return const LoginPage();
+        },
+      ),
     );
   }
 }
