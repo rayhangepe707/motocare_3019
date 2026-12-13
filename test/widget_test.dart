@@ -1,30 +1,98 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:motocare_3019/models/bengkel_model.dart';
+import 'package:motocare_3019/pages/home_page.dart';
+import 'package:motocare_3019/pages/login_page.dart';
+import 'package:motocare_3019/providers/bengkel_provider.dart';
+import 'package:motocare_3019/services/api_service.dart';
+import 'package:provider/provider.dart';
 
-import 'package:motocare_3019/main.dart';
+class _FakeSuccessApiService extends BengkelApiService {
+  @override
+  Future<List<Bengkel>> fetchBengkel() async {
+    return const [
+      Bengkel(
+        id: '1',
+        nama: 'Bengkel Motor Andalas Jaya',
+        kategori: 'Servis Umum',
+        alamat: 'Jl. Dr. Moh. Hatta No. 45, Padang',
+        jamBuka: '08:00 - 17:30 WIB',
+        rating: 4.8,
+        estimasiHarga: 'Rp 35.000 - Rp 150.000',
+        imageUrl: '',
+        layanan: ['Ganti Oli Mesin'],
+        deskripsi: 'Bengkel terpercaya.',
+      ),
+    ];
+  }
+}
+
+class _FakeErrorApiService extends BengkelApiService {
+  @override
+  Future<List<Bengkel>> fetchBengkel() async {
+    throw Exception('Koneksi internet terputus.');
+  }
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('LoginPage menampilkan form login dan validasi input kosong', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: LoginPage()),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('MotoCare 3019'), findsOneWidget);
+    expect(find.text('Email'), findsOneWidget);
+    expect(find.text('Kata Sandi'), findsOneWidget);
+    expect(find.text('Masuk'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    await tester.tap(find.text('Masuk'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Email wajib diisi.'), findsOneWidget);
+    expect(find.text('Kata sandi wajib diisi.'), findsOneWidget);
+  });
+
+  testWidgets('HomePage menampilkan daftar bengkel dari fake provider', (
+    WidgetTester tester,
+  ) async {
+    final provider = BengkelProvider(
+      apiService: _FakeSuccessApiService(),
+      enableLocalDb: false,
+    );
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider<BengkelProvider>.value(
+        value: provider,
+        child: const MaterialApp(home: HomePage()),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('Bengkel Motor Andalas Jaya'), findsOneWidget);
+    expect(find.text('Servis Umum'), findsAtLeastNWidgets(1));
+  });
+
+  testWidgets('HomePage menampilkan error state dan tombol Coba Lagi', (
+    WidgetTester tester,
+  ) async {
+    final provider = BengkelProvider(
+      apiService: _FakeErrorApiService(),
+      enableLocalDb: false,
+    );
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider<BengkelProvider>.value(
+        value: provider,
+        child: const MaterialApp(home: HomePage()),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('Koneksi internet terputus.'), findsOneWidget);
+    expect(find.text('Coba Lagi'), findsOneWidget);
   });
 }
